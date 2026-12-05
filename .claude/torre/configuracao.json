@@ -1,12 +1,5 @@
 {
   "repo": "stacklabs3/monitora-ai",
-  "branch_base": "main",
-  "comando_integrar": "scripts/agents/integrar-item.sh",
-  "comando_ci_local": "scripts/ci-local.sh",
-  "workflows_a_conferir_depois_dos_ajustes": [
-    "vigia-do-metodo"
-  ],
-  "humano": "Matheus",
   "intervalo_segundos": 120,
   "minutos_sem_saida": 45,
   "minutos_fila_parada": 20,
@@ -57,10 +50,5 @@
   },
   "chrome_device_id": "",
   "chrome_nome": "Browser 1, macOS",
-  "rotulo_chrome_local": "chrome-local",
-  "textos_do_projeto": {
-    "etapa_antes_do_codigo": "Antes do código, cada issue passa pelo pré-implementador (`/orquestrar-issues`, *O pré-implementador*). A lacuna da entrada você decide pelas delegações e registra no corpo da issue; devolva só a que é de uma pessoa.",
-    "doc_torre_decide": "`AGENTS.md`, *A Torre decide*",
-    "doc_ciclo_do_lote": "`docs/agents/orquestracao.md`, *O ciclo do lote*"
-  }
+  "rotulo_chrome_local": "chrome-local"
 }
