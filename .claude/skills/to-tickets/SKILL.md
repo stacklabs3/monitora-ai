@@ -15,9 +15,9 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments.
 
-### 2. Explore the codebase (optional)
+### 2. Explore the codebase
 
-If you have not already explored the codebase, do so to understand the current state of the code. Ticket titles and descriptions should use the project's domain glossary vocabulary, and respect ADRs in the area you're touching.
+If you have not already explored the codebase, do so, as deep as the change goes: what already exists, what must be preserved, how the solution fits, which rules and risks it meets. This is what each ticket's *Contexto técnico* is written from. Ticket titles and descriptions should use the project's domain glossary vocabulary, and respect ADRs in the area you're touching.
 
 Look for opportunities to prefactor the code to make the implementation easier. "Make the change easy, then make the easy change."
 
@@ -34,13 +34,25 @@ Break the work into **tracer bullet** tickets.
 
 </vertical-slice-rules>
 
+#### Slices of this repo (StackLabs method)
+
+These bind every ticket published here, and the brief `/triage` writes. Where the project's `AGENTS.md` sets its own value in *Regras deste projeto* (the ceiling, the surfaces, who decides), that value wins.
+
+- **One owner per story.** Every user story of the spec has exactly one owner slice; a story split across slices says which sentence each half delivers. A slice with no story is merged or justified. The ticket's `## Cobre` lists them with the surface: "US3; US12 (app and web)". A text or label fixed by a decision the spec cites is copied into the owner's criterion.
+- **Concrete criteria.** Numbered `C1`, `C2`…, one per sentence delivered, each with the input, the outcome and the surface where it shows (app, web, panel, API: the surfaces the project has). An error criterion names the status and the doc that fixes it; "with a warning", "visible" and "guides" ask for the screen and the text. Example: "C1. Departure moved from 06:00 to 06:10: every buyer sees, in the app, the notification with both times."
+- **Ceiling: 400 estimated lines of production code** (tests, generated files and messages out). Above it, split by **behaviour**, never by layer; with no coherent split, write the reason in the ticket. A tiny slice that shares file and risk with a sibling joins it.
+- **Preparation ticket.** New code and the stretch it directly touches leave following the rules. When bringing that stretch to the rules passes the ceiling, it becomes its own ticket, natively blocking the main one. The estimate is an estimate. A problem around the stretch becomes a bug or improvement issue, with the evidence and the rule, after searching the existing ones and grouping what forms one coherent fix.
+- **`## Contexto técnico`**: what already exists, what is preserved, the steps in plain language (pseudocode fits), the risks, with the name and the **approximate location** (module or folder) of each resource. Line numbers and final code stay out.
+
 Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
 
 **Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket; green is promised only there.
 
-### 4. Quiz the user
+### 4. Check the coverage, then quiz the user
 
-Present the proposed breakdown as a numbered list. For each ticket, show:
+Before the quiz, build the **story × slice** table from *Slices of this repo*. Then have one fresh `sonnet` subagent read the spec, the ADRs it cites and all the drafts **together** and return: stories without exactly one owner; slices that duplicate or empty each other; each criterion against the ADR item it touches, with the excerpt and `concorda` or `exige alteração`; and the product questions in one list. Skip the subagent when there is no larger plan behind the slices. Questions and contradictions are decided by whoever the project's `AGENTS.md` names for them in *Regras deste projeto*; with no one named, by the user. Done when every story has one owner and no contradiction is left open.
+
+Show the table with the breakdown. Present the proposed breakdown as a numbered list. For each ticket, show:
 
 - **Title**: short descriptive name
 - **Blocked by**: which other tickets (if any) must complete first
@@ -75,16 +87,18 @@ Do NOT close or modify any parent issue.
 
 **Status:** ready-for-agent
 
-- [ ] Acceptance criterion 1
-- [ ] Acceptance criterion 2
+- [ ] C1. Acceptance criterion
+- [ ] C2. Acceptance criterion
+
+**Cobre:** and **Contexto técnico:**, as in the issue template.
 
 </local-ticket-template>
 
 <issue-template>
 
-## Parent
+## Parent (optional)
 
-A reference to the parent issue on the tracker (if the source was an existing issue, otherwise omit this section).
+The parent issue's title followed by its reference on the tracker.
 
 ## What to build
 
@@ -92,8 +106,16 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 
 ## Acceptance criteria
 
-- [ ] Criterion 1
-- [ ] Criterion 2
+- [ ] C1. Criterion
+- [ ] C2. Criterion
+
+## Cobre
+
+The user stories this ticket owns, with the surface.
+
+## Contexto técnico
+
+What exists, what is preserved, the steps, the risks, with name and approximate location.
 
 ## Blocked by
 
@@ -101,4 +123,4 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 
 </issue-template>
 
-In either form, avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+In either form, keep line numbers and final code out (names and approximate location go in *Contexto técnico*): they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.

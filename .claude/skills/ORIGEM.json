@@ -1,13 +1,13 @@
 {
-  "instaladoEm": "2026-11-15T06:02:51.939Z",
+  "instaladoEm": "2026-12-05T01:57:05.776Z",
   "stacklabs": {
-    "repositorio": "stacklabs1/Stack-Labs",
-    "commit": "3a94895",
-    "versao": "4.6.1"
+    "repositorio": "stacklabs3/Stack-Labs",
+    "commit": "ef67779",
+    "versao": "6.1.1"
   },
   "matt": {
     "repositorio": "mattpocock/skills",
-    "commit": "5863806",
+    "commit": "72188b2",
     "versao": "1.3.2"
   },
   "skillsDoMatt": [
@@ -63,6 +63,7 @@
     "adotar-metodo-stack-labs",
     "auditar-metodo",
     "orquestrar-issues",
-    "setup-stacklabs"
+    "setup-stacklabs",
+    "torre"
   ]
 }
