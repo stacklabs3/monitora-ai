@@ -1,7 +1,6 @@
 ---
 name: triage
 description: Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs.
-disable-model-invocation: true
 ---
 
 # Triage
@@ -76,8 +75,8 @@ Show counts and a one-line summary per item. Let the maintainer pick.
 4. **Grill (if needed).** If the request needs fleshing out, call the Skill tool twice, for "grilling" and "domain-modeling", and grill it into shape a round of questions at a time, sharpening domain terms and updating `GLOSSARY.md`/ADRs inline as decisions land.
 
 5. **Apply the outcome:**
-   - `ready-for-agent`: post an agent brief comment ([AGENT-BRIEF.md](AGENT-BRIEF.md)).
-   - `ready-for-human`: same structure as an agent brief, but note why it can't be delegated (judgment calls, external access, design decisions, manual testing).
+   - `ready-for-agent`: post an agent brief comment ([AGENT-BRIEF.md](AGENT-BRIEF.md)) that meets *Slices of this repo* of the `to-tickets` skill, and write its numbered criteria, `## Cobre` (when there is a spec) and `## Contexto técnico` in the issue body, with the link to the brief: the body is the criterion in force. Above the ceiling, the issue is split or becomes the preparation ticket plus the main one.
+   - `ready-for-human`: same structure as an agent brief, with why it can't be delegated. Only what only a person does (paying, entering a credential, sending something to someone, a physical device, a real account, information only they have), plus what the project's `AGENTS.md` keeps with a person in *Regras deste projeto*.
    - `needs-info`: post triage notes (template below).
    - For `wontfix`, close the issue, with the comment depending on *why*:
      - **Already implemented**: the change already exists in the codebase. Point to where it lives; do **not** write to `.out-of-scope/` (that KB is for *rejected* requests, not built ones).
