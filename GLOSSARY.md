@@ -137,8 +137,12 @@ O que a plataforma sabe sobre o envio de uma aplicação: a situação de cada e
 _Avoid_: Telemetria, monitoramento da ingestão
 
 **Retenção**:
-O prazo em que os eventos de um produto ficam disponíveis, contado do recebimento, depois do qual eles deixam de existir em toda cópia.
+Os dois prazos em que os eventos de um produto ficam disponíveis, contados do recebimento: um para os eventos de fluxos críticos e outro para os demais. Vencido o prazo, o evento deixa de existir em toda cópia.
 _Avoid_: Expiração, TTL
+
+**Fluxo crítico**:
+Um fluxo de negócio que a aplicação marca como crítico, como a compra ou o pagamento de uma reserva. Os eventos dele herdam a marca, seja qual for o nível, e ficam pelo prazo mais longo da retenção.
+_Avoid_: Evento crítico, classe de retenção, log importante
 
 **Auditoria**:
 O registro de quem fez o quê no painel e nas chaves de um produto, guardado à parte dos eventos e sem edição.
