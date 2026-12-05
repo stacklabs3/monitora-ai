@@ -221,7 +221,8 @@
       "principio": "E4",
       "texto": "A biblioteca nunca lança erro nem devolve promessa rejeitada para a aplicação",
       "verificacao": {
-        "tipo": "revisor"
+        "tipo": "revisor",
+        "evidencia": "linha_ou_ausencia"
       }
     },
     {
@@ -496,7 +497,8 @@
       "principio": "P5",
       "texto": "O que é nosso roda de verdade; simulador só para o que não é nosso; teste instável não se repete",
       "verificacao": {
-        "tipo": "revisor"
+        "tipo": "revisor",
+        "evidencia": "execucao"
       }
     },
     {
@@ -518,7 +520,8 @@
       "principio": "P6",
       "texto": "TDD nas divisas da spec e em todo bug, com a falha inicial do teste registrada na issue",
       "verificacao": {
-        "tipo": "revisor"
+        "tipo": "revisor",
+        "evidencia": "execucao"
       }
     },
     {
@@ -539,7 +542,8 @@
       "principio": "P7",
       "texto": "Dependência nova só com motivo no PR, aceite do humano, versão travada e 7 dias de publicada",
       "verificacao": {
-        "tipo": "revisor"
+        "tipo": "revisor",
+        "evidencia": "ausencia"
       }
     },
     {
@@ -596,7 +600,8 @@
       "principio": "S",
       "texto": "Um diff não põe num módulo a regra de outro ator",
       "verificacao": {
-        "tipo": "revisor"
+        "tipo": "revisor",
+        "evidencia": "arquivo"
       }
     },
     {
@@ -624,7 +629,8 @@
       "principio": "O",
       "texto": "A variação que já existe se estende por dado; o mesmo match em dois módulos reprova",
       "verificacao": {
-        "tipo": "revisor"
+        "tipo": "revisor",
+        "evidencia": "busca"
       }
     },
     {
@@ -642,7 +648,8 @@
       "principio": "I",
       "texto": "Uma interface por módulo, pequena e desenhada por quem chama",
       "verificacao": {
-        "tipo": "revisor"
+        "tipo": "revisor",
+        "evidencia": "arquivo"
       }
     },
     {
